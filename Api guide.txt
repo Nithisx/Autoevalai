@@ -571,3 +571,59 @@ GET /api/results/sections/:sectionId/exams/:examId/subjects/:subjectId/statistic
 
 Student History
 GET /api/results/student/:studentId
+
+
+
+to upload answer sheet to every student 
+curl -X POST http://localhost:4000/api/studentimageanswers \
+  -H "Authorization: Bearer <token>" \
+  -F "exam_id=d0d95862-a399-4658-9013-691af8b4eb42" \
+  -F "section_id=11b4859a-7561-43e8-aef5-b5b95c5fd763" \
+  -F "subject_id=d371674e-7bf5-43b9-ad96-b7133fd8bb8b" \
+  -F "student_id=192917d4-a580-4823-a252-53f429a92ae0" \
+  -F "images=@/path/to/answer1.jpg" \
+  -F "images=@/path/to/answer2.jpg"
+
+{
+    "message": "Image answers stored",
+    "answer": {
+        "image_answer_id": "34305549-ee2f-442c-a4ab-d3bc30be660e",
+        "exam_id": "d0d95862-a399-4658-9013-691af8b4eb42",
+        "section_id": "11b4859a-7561-43e8-aef5-b5b95c5fd763",
+        "subject_id": "d371674e-7bf5-43b9-ad96-b7133fd8bb8b",
+        "student_id": "192917d4-a580-4823-a252-53f429a92ae0",
+        "image_urls": [
+            "/uploads/answers/1761240467066-Homepage.jpg"
+        ],
+        "created_at": "2025-10-23T17:27:47.201Z"
+    }
+}
+
+
+
+Get All Image Answers for a Student (in an exam/section/subject)
+
+http://localhost:4000/api/studentimageanswers/:examId/:sectionId/:subjectId/:studentId
+
+{
+    "answers": [
+        {
+            "image_answer_id": "34305549-ee2f-442c-a4ab-d3bc30be660e",
+            "exam_id": "d0d95862-a399-4658-9013-691af8b4eb42",
+            "section_id": "11b4859a-7561-43e8-aef5-b5b95c5fd763",
+            "subject_id": "d371674e-7bf5-43b9-ad96-b7133fd8bb8b",
+            "student_id": "192917d4-a580-4823-a252-53f429a92ae0",
+            "image_urls": [
+                "/uploads/answers/1761240467066-Homepage.jpg"
+            ],
+            "created_at": "2025-10-23T17:27:47.201Z"
+        }
+    ]
+}
+
+
+Get All Image Answers for an Exam/Section/Subject
+http://localhost:4000/api/studentimageanswers/:examId/:sectionId/:subjectId
+
+
+

@@ -13,7 +13,7 @@ const notesRoutes = require("./Routes/Notesroutes");
 const teacheranswer = require("./Routes/TeacherAnswersRoutes");
 const studentanswer = require("./Routes/studentAnswersRoutes");
 const resultRoutes = require("./Routes/Resultroutes");
-
+const studentImageAnswerRoutes = require('./Routes/Studentimageanswerroutes');
 // Initialize app
 const app = express();
 
@@ -34,6 +34,8 @@ app.use("/api/notes", notesRoutes);
 app.use("/api/teacheranswers", teacheranswer);
 app.use("/api/studentanswers", studentanswer);
 app.use("/api", resultRoutes);
+app.use('/api', studentImageAnswerRoutes);
+
 
 // Health check route
 app.get("/health", (req, res) => res.json({ status: "ok" }));

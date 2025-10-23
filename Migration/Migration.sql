@@ -248,25 +248,41 @@
 -- CREATE INDEX IF NOT EXISTS idx_student_answers_student ON student_answers(student_id);
 
 
--- migrations/2025_create_evaluation_results.sql
-CREATE TABLE IF NOT EXISTS evaluation_results (
-  result_id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
+-- -- migrations/2025_create_evaluation_results.sql
+-- CREATE TABLE IF NOT EXISTS evaluation_results (
+--   result_id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
+--   exam_id UUID NOT NULL,
+--   section_id UUID NOT NULL,
+--   subject_id UUID NOT NULL,
+--   student_id UUID NOT NULL,
+--   evaluated_by UUID,                -- user who evaluated (could be NULL for AI evaluation)
+--   questions JSONB NOT NULL,         -- stores evaluation details for each question
+--   total_marks DECIMAL(10, 2) NOT NULL DEFAULT 0,
+--   max_total_marks DECIMAL(10, 2) NOT NULL DEFAULT 0,
+--   created_at TIMESTAMPTZ NOT NULL DEFAULT now(),
+--   updated_at TIMESTAMPTZ NOT NULL DEFAULT now(),
+--   UNIQUE(exam_id, section_id, subject_id, student_id)  -- One result per student per exam/subject
+-- );
+
+-- -- Indexes for performance
+-- CREATE INDEX IF NOT EXISTS idx_evaluation_results_exam ON evaluation_results(exam_id);
+-- CREATE INDEX IF NOT EXISTS idx_evaluation_results_section ON evaluation_results(section_id);
+-- CREATE INDEX IF NOT EXISTS idx_evaluation_results_subject ON evaluation_results(subject_id);
+-- CREATE INDEX IF NOT EXISTS idx_evaluation_results_student ON evaluation_results(student_id);
+-- CREATE INDEX IF NOT EXISTS idx_evaluation_results_exam_section_subject ON evaluation_results(exam_id, section_id, subject_id);
+
+
+CREATE TABLE IF NOT EXISTS student_image_answers (
+  image_answer_id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
   exam_id UUID NOT NULL,
   section_id UUID NOT NULL,
   subject_id UUID NOT NULL,
   student_id UUID NOT NULL,
-  evaluated_by UUID,                -- user who evaluated (could be NULL for AI evaluation)
-  questions JSONB NOT NULL,         -- stores evaluation details for each question
-  total_marks DECIMAL(10, 2) NOT NULL DEFAULT 0,
-  max_total_marks DECIMAL(10, 2) NOT NULL DEFAULT 0,
-  created_at TIMESTAMPTZ NOT NULL DEFAULT now(),
-  updated_at TIMESTAMPTZ NOT NULL DEFAULT now(),
-  UNIQUE(exam_id, section_id, subject_id, student_id)  -- One result per student per exam/subject
+  image_urls JSONB NOT NULL, -- array of image URLs/paths
+  created_at TIMESTAMPTZ NOT NULL DEFAULT now()
 );
 
--- Indexes for performance
-CREATE INDEX IF NOT EXISTS idx_evaluation_results_exam ON evaluation_results(exam_id);
-CREATE INDEX IF NOT EXISTS idx_evaluation_results_section ON evaluation_results(section_id);
-CREATE INDEX IF NOT EXISTS idx_evaluation_results_subject ON evaluation_results(subject_id);
-CREATE INDEX IF NOT EXISTS idx_evaluation_results_student ON evaluation_results(student_id);
-CREATE INDEX IF NOT EXISTS idx_evaluation_results_exam_section_subject ON evaluation_results(exam_id, section_id, subject_id);
+CREATE INDEX IF NOT EXISTS idx_student_image_answers_exam ON student_image_answers(exam_id);
+CREATE INDEX IF NOT EXISTS idx_student_image_answers_section ON student_image_answers(section_id);
+CREATE INDEX IF NOT EXISTS idx_student_image_answers_subject ON student_image_answers(subject_id);
+CREATE INDEX IF NOT EXISTS idx_student_image_answers_student ON student_image_answers(student_id);
