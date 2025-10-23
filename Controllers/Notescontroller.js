@@ -1,123 +1,163 @@
-// controllers/notesController.js
-const fs = require('fs');
-const path = require('path');
-const axios = require('axios');
-const FormData = require('form-data');
-const pool = require('../Config/Config');
-const UploadsModel = require('../Model/Uploads');
-const ClassesModel = require('../Model/Class');
-const { BASE_NOTES_DIR } = require('../Middleware/Notesuploadmiddleware');
-
-const RAG_ENDPOINT = process.env.RAG_NOTES_ENDPOINT || 'http://localhost:5000/api/notes'; // override via .env if needed
-
-console.log("RAG_ENDPOINT:", RAG_ENDPOINT);
+// Controllers/Notescontroller.js
+const fs = require("fs");
+const path = require("path");
+const pool = require("../Config/Config");
+const UploadsModel = require("../Model/Uploads");
+const ClassesModel = require("../Model/Class");
+const SubjectsModel = require("../Model/Subjects");
+const ExamsModel = require("../Model/Exams");
+const QuestionsModel = require("../Model/Questions");
+const RubricsModel = require("../Model/Rubrics");
+const { BASE_NOTES_DIR } = require("../Middleware/Notesuploadmiddleware");
 
 const notesController = {
   // POST /api/sections/:sectionId/exams/:examId/subjects/:subjectId/notes
-  async uploadNotesPdf(req, res, next) {
+  // Accepts: multipart form-data with file field 'file' and a text field 'notes_json' containing the JSON payload (string).
+  // Accepts: application/json with notes data
+  async uploadNotesJson(req, res, next) {
     try {
       const uploader = req.user; // { user_id, role, ... }
       const { sectionId, examId, subjectId } = req.params;
 
       // Validate section exists
       const section = await ClassesModel.getSectionById(sectionId);
-      if (!section) return res.status(404).json({ error: 'Section not found' });
+      if (!section) return res.status(404).json({ error: "Section not found" });
+
+      // Validate exam exists
+      const exam = await ExamsModel.getExamById(examId);
+      if (!exam) return res.status(404).json({ error: "Exam not found" });
+
+      // Validate subject exists
+      const subject = await SubjectsModel.findById(subjectId);
+      if (!subject) return res.status(404).json({ error: "Subject not found" });
 
       // Authorization: principal allowed; teacher must be assigned
-      if (uploader.role === 'teacher') {
-        const assigned = await ClassesModel.isTeacherAssigned(uploader.user_id, section.class_id, sectionId);
-        if (!assigned) return res.status(403).json({ error: 'Forbidden: you are not assigned to this section' });
-      } else if (uploader.role !== 'principal' && uploader.role !== 'admin') {
-        return res.status(403).json({ error: 'Forbidden: only principal/assigned teacher can upload notes' });
+      if (uploader.role === "teacher") {
+        const assigned = await ClassesModel.isTeacherAssigned(
+          uploader.user_id,
+          section.class_id,
+          sectionId
+        );
+        if (!assigned)
+          return res
+            .status(403)
+            .json({ error: "Forbidden: you are not assigned to this section" });
+      } else if (uploader.role !== "principal" && uploader.role !== "admin") {
+        return res.status(403).json({
+          error: "Forbidden: only principal/assigned teacher can upload notes",
+        });
       }
 
-      // multer should have placed file in req.file
-      if (!req.file) return res.status(400).json({ error: 'No file uploaded. Field name must be "file"' });
+      // Accept raw JSON in body
+      const notesObj = req.body;
+      if (!notesObj || !Array.isArray(notesObj.questions)) {
+        return res.status(400).json({
+          error: "Invalid payload: must contain questions[]",
+        });
+      }
 
       // Save upload metadata in DB (uploads + uploaded_pages). Use a DB transaction for safety.
       const client = await pool.connect();
-      let uploadRow, pageRow;
+      let uploadRow;
       try {
-        await client.query('BEGIN');
+        await client.query("BEGIN");
 
-        // Create uploads row (file_type = 'notes_pdf')
-        uploadRow = await UploadsModel.createUpload({
-          uploader_id: uploader.user_id,
-          exam_id: examId,
-          file_name: req.file.originalname,
-          storage_path: req.file.path,
-          file_type: 'notes_pdf'
-        }, client);
+        // Create uploads row (file_type = 'notes_json')
+        uploadRow = await UploadsModel.createUpload(
+          {
+            uploader_id: uploader.user_id,
+            exam_id: examId,
+            section_id: sectionId,
+            subject_id: subjectId,
+            file_name: `${exam.title} - ${subject.name}.json`,
+            storage_path: null,
+            file_type: "notes_json",
+          },
+          client
+        );
 
-        // We still create an uploaded_pages row (page_number = 1) for consistency
-        pageRow = await UploadsModel.createUploadedPage({
-          upload_id: uploadRow.upload_id,
-          page_number: 1,
-          storage_path: req.file.path,
-          ocr_text: null
-        }, client);
+        // Insert each question and its rubrics
+        const insertedQuestions = [];
+        for (const q of notesObj.questions) {
+          const qnum = q.question_number;
+          const qtext = q.question_text || q.question || q.prompt || "";
+          const qmax = q.max_marks || 0;
+          const qideal = q.ideal_answer || null;
 
-        await client.query('COMMIT');
+          if (typeof qnum === "undefined" || !qtext) {
+            await client.query("ROLLBACK");
+            return res.status(400).json({
+              error:
+                "Each question must include question_number and question_text",
+            });
+          }
+
+          // create question record
+          const createdQ = await QuestionsModel.createQuestion(
+            {
+              exam_id: examId,
+              question_number: qnum,
+              prompt: qtext,
+              max_marks: qmax,
+              ideal_answer: qideal,
+            },
+            client
+          );
+
+          // rubrics: object of keys -> { description, weightage }
+          const rubricsObject = q.rubrics || {};
+          const createdRubrics = [];
+          for (const [rubricKey, rubricVal] of Object.entries(rubricsObject)) {
+            const title = String(rubricKey);
+            const description = rubricVal.description || null;
+            const weightage = rubricVal.weightage || rubricVal.weight || 1.0;
+
+            const createdRubric = await RubricsModel.createRubric(
+              {
+                question_id: createdQ.question_id,
+                title,
+                description,
+                weight: weightage,
+                min_score: 0,
+                max_score: null,
+                created_by: uploader.user_id,
+              },
+              client
+            );
+
+            createdRubrics.push(createdRubric);
+          }
+
+          insertedQuestions.push({
+            question: createdQ,
+            rubrics: createdRubrics,
+          });
+        }
+
+        await client.query("COMMIT");
+
+        // Success
+        return res.status(201).json({
+          message: "Notes and exam questions saved to database (JSON)",
+          upload: uploadRow,
+          section,
+          exam,
+          subject,
+          questions_count: insertedQuestions.length,
+          questions: insertedQuestions,
+        });
       } catch (err) {
-        await client.query('ROLLBACK');
-        // cleanup file saved on disk
-        try { if (fs.existsSync(req.file.path)) fs.unlinkSync(req.file.path); } catch(e) {}
+        await client.query("ROLLBACK");
         throw err;
       } finally {
         client.release();
       }
-
-      // Now call the RAG model API with multipart/form-data: file + fields
-      // Build form-data
-      const form = new FormData();
-      form.append('file', fs.createReadStream(req.file.path));
-      // include metadata fields expected by your RAG model
-      form.append('class_id', String(section.class_id));
-      form.append('section_id', String(sectionId));
-      form.append('exam_id', String(examId));
-      form.append('subject_id', String(subjectId));
-      form.append('upload_id', String(uploadRow.upload_id));
-      form.append('filename', req.file.originalname);
-
-      let ragResponse = null;
-      try {
-        const headers = form.getHeaders();
-        // optional: include an API key header if your RAG API requires it
-        const axiosResp = await axios.post(RAG_ENDPOINT, form, {
-          headers,
-          maxContentLength: Infinity,
-          maxBodyLength: Infinity,
-          timeout: 60_000 // 60s - tune as needed
-        });
-        ragResponse = {
-          status: axiosResp.status,
-          data: axiosResp.data
-        };
-      } catch (err) {
-        // RAG call failed — continue but return warning
-        ragResponse = {
-          error: true,
-          message: err.message,
-          // include more info if available
-          status: err.response ? err.response.status : null,
-          responseData: err.response ? err.response.data : null
-        };
-      }
-
-      // Return created upload metadata and rag response status
-      return res.status(201).json({
-        message: 'Notes PDF uploaded',
-        upload: uploadRow,
-        uploaded_page: pageRow,
-        rag_call: ragResponse
-      });
     } catch (err) {
       next(err);
     }
   },
 
   // GET notes for an exam/section/subject
-  // GET /api/sections/:sectionId/exams/:examId/subjects/:subjectId/notes
   async listNotes(req, res, next) {
     try {
       const { sectionId, examId, subjectId } = req.params;
@@ -128,15 +168,14 @@ const notesController = {
          FROM uploads
          WHERE exam_id = $1 AND file_type = 'notes_pdf'
          ORDER BY uploaded_at DESC`,
-         [examId]
+        [examId]
       );
-      // If you need to filter by subject_id you'd need to store subject_id in uploads table (not present in original schema).
-      // For now we return per exam; clients can match subject if required.
+
       return res.json({ notes: rows });
     } catch (err) {
       next(err);
     }
-  }
+  },
 };
 
 module.exports = notesController;

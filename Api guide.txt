@@ -368,18 +368,140 @@ Get subjects attached to an exam: http://localhost:4000/api/exams/subjects/<EXAM
 
 
 
-upload answers : http://localhost:4000/api/sections/<SECTION_ID>/students/<STUDENT_ID>/exams/<EXAM_ID>/subjects/<SUBJECT_ID>/answers
-curl -X POST "http://localhost:4000/api/sections/<SECTION_ID>/students/<STUDENT_ID>/exams/<EXAM_ID>/subjects/<SUBJECT_ID>/answers" \
- -H "Authorization: Bearer <PRINCIPAL_OR_TEACHER_TOKEN>" \
- -F "files=@/path/to/answersheet.pdf"
 
 
 
 
-to add single pdf : http://localhost:4000/api/sections/<SECTION_ID>/students/<STUDENT_ID>/exams/<EXAM_ID>/subjects/<SUBJECT_ID>/answers
-curl -X POST "http://localhost:4000/api/sections/<SECTION_ID>/students/<STUDENT_ID>/exams/<EXAM_ID>/subjects/<SUBJECT_ID>/answers" \
- -H "Authorization: Bearer <PRINCIPAL_OR_TEACHER_TOKEN>" \
- -F "files=@/path/to/answersheet.pdf"
+to add answers and lubrics  http://localhost:4000/api/teacheranswers/sections/11b4859a-7561-43e8-aef5-b5b95c5fd763/exams/d0d95862-a399-4658-9013-691af8b4eb42/subjects/d371674e-7bf5-43b9-ad96-b7133fd8bb8b/teacher-answers
+
+{
+  "exam_id": "d95862-a399-4658-9013-691af8b4eb42",
+  "subject_id": "d371674e-7bf5-43b9-ad96-b7133fd8bb8b",
+  "section_id": "11b4859a-7561-43e8-aef5-b5b95c5fd763",
+  "total_marks": 100,
+  "questions": [
+    {
+      "question_number": 1,
+      "question_text": "Explain the theme of the poem 'Daffodils' by William Wordsworth.",
+      "max_marks": 10,
+      "ideal_answer": "The poem 'Daffodils' reflects the beauty of nature and the deep emotional connection the poet feels towards it. Wordsworth describes the daffodils as a source of joy and inspiration, emphasizing the theme of nature's healing and spiritual power.",
+      "rubrics": "Rubrics:\n- Focus on the poem's main theme and interpretation – 4 marks\n- Logical structure and flow – 2 marks\n- Grammar and clarity – 2 marks\n- Original thought or deeper insight – 2 marks"
+    },
+    {
+      "question_number": 2,
+      "question_text": "Define Artificial Intelligence and mention two real-world applications.",
+      "max_marks": 5,
+      "ideal_answer": "Artificial Intelligence is the simulation of human intelligence processes by machines, especially computer systems. Two real-world applications include voice assistants like Alexa and predictive algorithms used in healthcare.",
+      "rubrics": "Rubrics:\n- Correct definition of Artificial Intelligence – 2 marks\n- Two valid and relevant real-world examples – 2 marks\n- Clarity and simplicity of explanation – 1 mark"
+    },
+    {
+      "question_number": 3,
+      "question_text": "List and explain any three types of machine learning algorithms.",
+      "max_marks": 10,
+      "ideal_answer": "Three main types of machine learning algorithms are supervised learning, unsupervised learning, and reinforcement learning. Supervised learning uses labeled data, unsupervised learning finds patterns in unlabeled data, and reinforcement learning learns by trial and error using rewards.",
+      "rubrics": "Rubrics:\n- Coverage of all three ML types with brief explanation – 5 marks\n- Depth of understanding in each type – 3 marks\n- Organization and readability – 2 marks"
+    }
+  ]
+}
+
+
+{
+    "message": "Teacher answers saved successfully",
+    "teacher_answer": {
+        "teacher_answer_id": "88b3ce5c-10fa-406c-ae14-4515f9b1ee70",
+        "exam_id": "d0d95862-a399-4658-9013-691af8b4eb42",
+        "section_id": "11b4859a-7561-43e8-aef5-b5b95c5fd763",
+        "subject_id": "d371674e-7bf5-43b9-ad96-b7133fd8bb8b",
+        "uploader_id": "55aec998-f8cb-4257-9000-0fb749c914f0",
+        "total_marks": 100,
+        "answers": {
+            "exam_id": "d95862-a399-4658-9013-691af8b4eb42",
+            "questions": [
+                {
+                    "rubrics": "Rubrics:\n- Focus on the poem's main theme and interpretation – 4 marks\n- Logical structure and flow – 2 marks\n- Grammar and clarity – 2 marks\n- Original thought or deeper insight – 2 marks",
+                    "max_marks": 10,
+                    "ideal_answer": "The poem 'Daffodils' reflects the beauty of nature and the deep emotional connection the poet feels towards it. Wordsworth describes the daffodils as a source of joy and inspiration, emphasizing the theme of nature's healing and spiritual power.",
+                    "question_text": "Explain the theme of the poem 'Daffodils' by William Wordsworth.",
+                    "question_number": 1
+                },
+                {
+                    "rubrics": "Rubrics:\n- Correct definition of Artificial Intelligence – 2 marks\n- Two valid and relevant real-world examples – 2 marks\n- Clarity and simplicity of explanation – 1 mark",
+                    "max_marks": 5,
+                    "ideal_answer": "Artificial Intelligence is the simulation of human intelligence processes by machines, especially computer systems. Two real-world applications include voice assistants like Alexa and predictive algorithms used in healthcare.",
+                    "question_text": "Define Artificial Intelligence and mention two real-world applications.",
+                    "question_number": 2
+                },
+                {
+                    "rubrics": "Rubrics:\n- Coverage of all three ML types with brief explanation – 5 marks\n- Depth of understanding in each type – 3 marks\n- Organization and readability – 2 marks",
+                    "max_marks": 10,
+                    "ideal_answer": "Three main types of machine learning algorithms are supervised learning, unsupervised learning, and reinforcement learning. Supervised learning uses labeled data, unsupervised learning finds patterns in unlabeled data, and reinforcement learning learns by trial and error using rewards.",
+                    "question_text": "List and explain any three types of machine learning algorithms.",
+                    "question_number": 3
+                }
+            ],
+            "section_id": "11b4859a-7561-43e8-aef5-b5b95c5fd763",
+            "subject_id": "d371674e-7bf5-43b9-ad96-b7133fd8bb8b",
+            "total_marks": 100
+        },
+        "created_at": "2025-10-22T17:50:16.685Z"
+    }
+}
 
 
 
+to upload answers for an student http://localhost:4000/api/studentanswers/sections/11b4859a-7561-43e8-aef5-b5b95c5fd763/exams/d0d95862-a399-4658-9013-691af8b4eb42/subjects/d371674e-7bf5-43b9-ad96-b7133fd8bb8b/students/192917d4-a580-4823-a252-53f429a92ae0/answers
+
+{
+  "exam_id": "d0d95862-a399-4658-9013-691af8b4eb42",
+  "subject_id": "d371674e-7bf5-43b9-ad96-b7133fd8bb8b",
+  "section_id": "11b4859a-7561-43e8-aef5-b5b95c5fd763",
+  "answers": [
+    {
+      "question_number": 1,
+      "answer_text": "The poem 'Daffodils' explores the beauty and tranquility of nature. Wordsworth expresses how the sight of daffodils uplifts his spirits and becomes a lasting source of happiness and peace in his memory."
+    },
+    {
+      "question_number": 2,
+      "answer_text": "Artificial Intelligence refers to the ability of machines to perform tasks that typically require human intelligence. Examples include Siri on iPhones and AI systems used for medical diagnostics."
+    },
+    {
+      "question_number": 3,
+      "answer_text": "Three types of machine learning algorithms are: Supervised learning, where the algorithm learns from labeled data; Unsupervised learning, where it identifies patterns in data without labels; and Reinforcement learning, where it learns through feedback from actions taken."
+    }
+  ]
+}
+
+
+{
+    "message": "Student answers saved successfully",
+    "student_answer": {
+        "student_answer_id": "01047d55-5b61-48d2-906b-983cb40b4644",
+        "exam_id": "d0d95862-a399-4658-9013-691af8b4eb42",
+        "section_id": "11b4859a-7561-43e8-aef5-b5b95c5fd763",
+        "subject_id": "d371674e-7bf5-43b9-ad96-b7133fd8bb8b",
+        "student_id": "192917d4-a580-4823-a252-53f429a92ae0",
+        "answers": [
+            {
+                "answer_text": "The poem 'Daffodils' explores the beauty and tranquility of nature. Wordsworth expresses how the sight of daffodils uplifts his spirits and becomes a lasting source of happiness and peace in his memory.",
+                "question_number": 1
+            },
+            {
+                "answer_text": "Artificial Intelligence refers to the ability of machines to perform tasks that typically require human intelligence. Examples include Siri on iPhones and AI systems used for medical diagnostics.",
+                "question_number": 2
+            },
+            {
+                "answer_text": "Three types of machine learning algorithms are: Supervised learning, where the algorithm learns from labeled data; Unsupervised learning, where it identifies patterns in data without labels; and Reinforcement learning, where it learns through feedback from actions taken.",
+                "question_number": 3
+            }
+        ],
+        "created_at": "2025-10-22T19:29:50.192Z",
+        "submitted_by": "55aec998-f8cb-4257-9000-0fb749c914f0"
+    }
+}
+
+
+List student answers for an exam/section/subject/student
+"/api/student_answer/sections/:sectionId/exams/:examId/subjects/:subjectId/students/:studentId/answers
+
+Get single student answer by id
+/api/student-answers/:id

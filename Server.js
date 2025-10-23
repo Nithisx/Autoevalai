@@ -10,7 +10,8 @@ const studentsRoutes = require('./Routes/Studentroutes');
 const sectionExamRoutes = require('./Routes/Examroutes');
 const answersRoutes = require('./Routes/Answerroutes');
 const notesRoutes = require('./Routes/Notesroutes');
-
+const teacheranswer = require('./Routes/TeacherAnswersRoutes');
+const studentanswer = require('./Routes/studentAnswersRoutes');
 
 // Initialize app
 const app = express();
@@ -29,8 +30,8 @@ app.use('/api/sections', sectionExamRoutes); // creates: POST /api/sections/:sec
 app.use('/api/exams', sectionExamRoutes); 
 app.use('/api', answersRoutes);
 app.use('/api/notes', notesRoutes);
-
-
+app.use('/api/teacheranswers', teacheranswer);
+app.use('/api/studentanswers', studentanswer);
 
 // Health check route
 app.get("/health", (req, res) => res.json({ status: "ok" }));

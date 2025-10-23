@@ -18,11 +18,7 @@ const storage = multer.diskStorage({
 
 function fileFilter(req, file, cb) {
   const mime = file.mimetype;
-  if (mime === 'application/pdf' || path.extname(file.originalname).toLowerCase() === '.pdf') {
-    cb(null, true);
-  } else {
-    cb(new Error('Only PDF files are allowed for notes'), false);
-  }
+
 }
 
 const upload = multer({
