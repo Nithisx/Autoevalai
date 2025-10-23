@@ -6,12 +6,13 @@ const cors = require("cors");
 const authRoutes = require("./Routes/Authroutes");
 const errorHandler = require("./Middleware/ErrorHandler");
 const classesRoutes = require("./Routes/Classroutes");
-const studentsRoutes = require('./Routes/Studentroutes');
-const sectionExamRoutes = require('./Routes/Examroutes');
-const answersRoutes = require('./Routes/Answerroutes');
-const notesRoutes = require('./Routes/Notesroutes');
-const teacheranswer = require('./Routes/TeacherAnswersRoutes');
-const studentanswer = require('./Routes/studentAnswersRoutes');
+const studentsRoutes = require("./Routes/Studentroutes");
+const sectionExamRoutes = require("./Routes/Examroutes");
+const answersRoutes = require("./Routes/Answerroutes");
+const notesRoutes = require("./Routes/Notesroutes");
+const teacheranswer = require("./Routes/TeacherAnswersRoutes");
+const studentanswer = require("./Routes/studentAnswersRoutes");
+const resultRoutes = require("./Routes/Resultroutes");
 
 // Initialize app
 const app = express();
@@ -25,13 +26,14 @@ app.use(express.urlencoded({ extended: false }));
 // Routes
 app.use("/api/auth", authRoutes);
 app.use("/api/classes", classesRoutes);
-app.use('/api/sections', studentsRoutes)
-app.use('/api/sections', sectionExamRoutes); // creates: POST /api/sections/:sectionId/exams and GET /api/sections/:sectionId/exams
-app.use('/api/exams', sectionExamRoutes); 
-app.use('/api', answersRoutes);
-app.use('/api/notes', notesRoutes);
-app.use('/api/teacheranswers', teacheranswer);
-app.use('/api/studentanswers', studentanswer);
+app.use("/api/sections", studentsRoutes);
+app.use("/api/sections", sectionExamRoutes); // creates: POST /api/sections/:sectionId/exams and GET /api/sections/:sectionId/exams
+app.use("/api/exams", sectionExamRoutes);
+app.use("/api", answersRoutes);
+app.use("/api/notes", notesRoutes);
+app.use("/api/teacheranswers", teacheranswer);
+app.use("/api/studentanswers", studentanswer);
+app.use("/api", resultRoutes);
 
 // Health check route
 app.get("/health", (req, res) => res.json({ status: "ok" }));

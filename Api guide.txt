@@ -506,3 +506,68 @@ List student answers for an exam/section/subject/student
 
 Get single student answer by id
 /api/student-answers/:id
+
+
+ View Single Student Result
+GET /api/results/sections/:sectionId/exams/:examId/subjects/:subjectId/students/:studentId
+{
+    "result": {
+        "result_id": "52e83a11-ff51-4d41-8b01-a903f7355ce1",
+        "exam_id": "d0d95862-a399-4658-9013-691af8b4eb42",
+        "section_id": "11b4859a-7561-43e8-aef5-b5b95c5fd763",
+        "subject_id": "d371674e-7bf5-43b9-ad96-b7133fd8bb8b",
+        "student_id": "192917d4-a580-4823-a252-53f429a92ae0",
+        "evaluated_by": "55aec998-f8cb-4257-9000-0fb749c914f0",
+        "questions": [
+            {
+                "rubrics": "Rubrics:\n- Focus on the poem's main theme and interpretation – 4 marks\n- Logical structure and flow – 2 marks\n- Grammar and clarity – 2 marks\n- Original thought or deeper insight – 2 marks",
+                "feedback": "The student's answer correctly identifies the main theme of the poem, which is the beauty and emotional connection to nature. However, it could have been more comprehensive by elaborating on how this theme relates to the spiritual power and healing qualities that Wordsworth experiences (as per the Ideal Answer). The structure and flow are logical, but the answer lacks original thought or deeper insight beyond the basic interpretation of the poem's theme. The grammar and clarity are good.",
+                "max_marks": 10,
+                "ideal_answer": "The poem 'Daffodils' reflects the beauty of nature and the deep emotional connection the poet feels towards it. Wordsworth describes the daffodils as a source of joy and inspiration, emphasizing the theme of nature's healing and spiritual power.",
+                "awarded_marks": 8,
+                "question_text": "Explain the theme of the poem 'Daffodils' by William Wordsworth.",
+                "student_answer": "The poem 'Daffodils' explores the beauty and tranquility of nature. Wordsworth expresses how the sight of daffodils uplifts his spirits and becomes a lasting source of happiness and peace in his memory.",
+                "question_number": 1
+            },
+            {
+                "rubrics": "Rubrics:\n- Correct definition of Artificial Intelligence – 2 marks\n- Two valid and relevant real-world examples – 2 marks\n- Clarity and simplicity of explanation – 1 mark",
+                "feedback": "The student's answer is mostly correct. They have provided a definition of Artificial Intelligence that is similar to the ideal answer, but it could be more precise by explicitly stating that AI systems mimic human intelligence processes. Additionally, they have given two valid real-world examples: voice assistants and medical diagnostics. However, the explanation lacks clarity and simplicity as the student repeats \"AI systems\" in their second example without specifying which ones are being referred to. To earn the full marks, the student could revise their answer by providing a more accurate definition and ensuring that all examples are clearly explained.",
+                "max_marks": 5,
+                "ideal_answer": "Artificial Intelligence is the simulation of human intelligence processes by machines, especially computer systems. Two real-world applications include voice assistants like Alexa and predictive algorithms used in healthcare.",
+                "awarded_marks": 4,
+                "question_text": "Define Artificial Intelligence and mention two real-world applications.",
+                "student_answer": "Artificial Intelligence refers to the ability of machines to perform tasks that typically require human intelligence. Examples include Siri on iPhones and AI systems used for medical diagnostics.",
+                "question_number": 2
+            },
+            {
+                "rubrics": "Rubrics:\n- Coverage of all three ML types with brief explanation – 5 marks\n- Depth of understanding in each type – 3 marks\n- Organization and readability – 2 marks",
+                "feedback": "The student's answer correctly lists and explains three types of machine learning algorithms: supervised learning, unsupervised learning, and reinforcement learning. The explanation for each type is brief but sufficient according to the rubrics. However, a deeper understanding of each type could have been demonstrated with more detailed explanations or examples.\n\nThe organization and readability of the answer is clear and easy to follow. Overall, the student has provided a satisfactory response that meets the requirements of the question.",
+                "max_marks": 10,
+                "ideal_answer": "Three main types of machine learning algorithms are supervised learning, unsupervised learning, and reinforcement learning. Supervised learning uses labeled data, unsupervised learning finds patterns in unlabeled data, and reinforcement learning learns by trial and error using rewards.",
+                "awarded_marks": 9,
+                "question_text": "List and explain any three types of machine learning algorithms.",
+                "student_answer": "Three types of machine learning algorithms are: Supervised learning, where the algorithm learns from labeled data; Unsupervised learning, where it identifies patterns in data without labels; and Reinforcement learning, where it learns through feedback from actions taken.",
+                "question_number": 3
+            }
+        ],
+        "total_marks": "21.00",
+        "max_total_marks": "100.00",
+        "created_at": "2025-10-23T16:37:10.351Z",
+        "updated_at": "2025-10-23T16:37:10.351Z",
+        "student_name": "S One",
+        "student_email": "s1@example.com",
+        "roll_number": "01",
+        "subject_name": "Mathematics",
+        "exam_title": "Midterm March 2025"
+    }
+}
+
+View All Section Results (Class-wide)
+http://localhost:4000/api/results/sections/:sectionId/exams/:examId/subjects/:subjectId
+
+Statistics
+GET /api/results/sections/:sectionId/exams/:examId/subjects/:subjectId/statistics
+
+
+Student History
+GET /api/results/student/:studentId
