@@ -372,7 +372,8 @@ Get subjects attached to an exam: http://localhost:4000/api/exams/subjects/<EXAM
 
 
 
-to add answers and lubrics  http://localhost:4000/api/teacheranswers/sections/11b4859a-7561-43e8-aef5-b5b95c5fd763/exams/d0d95862-a399-4658-9013-691af8b4eb42/subjects/d371674e-7bf5-43b9-ad96-b7133fd8bb8b/teacher-answers
+to add answers and lubrics
+7561-43e8-aef5-b5b95c5fd763/exams/d0d95862-a399-4658-9013-691af8b4eb42/subjects/d371674e-7bf5-43b9-ad96-b7133fd8bb8b/teacher-answers
 
 {
   "exam_id": "d95862-a399-4658-9013-691af8b4eb42",

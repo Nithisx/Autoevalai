@@ -116,18 +116,20 @@ const teacherAnswersController = {
 
   // GET list for an exam/section/subject (optional helper)
   async list(req, res, next) {
-    try {
-      const { sectionId, examId, subjectId } = req.params;
-      const rows = await TeacherAnswersModel.listByExamSectionSubject(
-        parseInt(examId, 10),
-        parseInt(sectionId, 10),
-        parseInt(subjectId, 10)
-      );
-      return res.json({ teacher_answers: rows });
-    } catch (err) {
-      next(err);
-    }
-  },
+  try {
+    const { sectionId, examId, subjectId } = req.params;
+    // Pass UUID strings directly without parsing
+    const rows = await TeacherAnswersModel.listByExamSectionSubject(
+      examId,
+      sectionId,
+      subjectId
+    );
+    return res.json({ teacher_answers: rows });
+  } catch (err) {
+    next(err);
+  }
+},
+
 
   // GET single by id (optional)
   async getById(req, res, next) {
