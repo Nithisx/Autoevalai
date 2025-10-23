@@ -17,7 +17,7 @@ const StudentImageAnswerController = {
         return res.status(400).json({ error: "No images uploaded" });
       }
       // Store relative file paths
-      const image_urls = req.files.map(f => {
+      const image_urls = req.files.map((f) => {
         // Save as relative to /uploads/answers/
         const rel = f.path.split("uploads")[1].replace(/\\/g, "/");
         return "/uploads" + rel;
@@ -27,7 +27,7 @@ const StudentImageAnswerController = {
         section_id,
         subject_id,
         student_id,
-        image_urls
+        image_urls,
       });
       return res.status(201).json({ message: "Image answers stored", answer });
     } catch (error) {
@@ -42,9 +42,13 @@ const StudentImageAnswerController = {
   async getStudentImageAnswers(req, res, next) {
     try {
       const { examId, sectionId, subjectId, studentId } = req.params;
-      const answers = await StudentImageAnswerModel.listByExamSectionSubjectStudent(
-        examId, sectionId, subjectId, studentId
-      );
+      const answers =
+        await StudentImageAnswerModel.listByExamSectionSubjectStudent(
+          examId,
+          sectionId,
+          subjectId,
+          studentId
+        );
       return res.json({ answers });
     } catch (error) {
       next(error);
@@ -59,7 +63,9 @@ const StudentImageAnswerController = {
     try {
       const { examId, sectionId, subjectId } = req.params;
       const answers = await StudentImageAnswerModel.listByExamSectionSubject(
-        examId, sectionId, subjectId
+        examId,
+        sectionId,
+        subjectId
       );
       return res.json({ answers });
     } catch (error) {

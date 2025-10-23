@@ -19,7 +19,7 @@ const StudentImageAnswerModel = {
       data.section_id,
       data.subject_id,
       data.student_id,
-      JSON.stringify(data.image_urls || [])
+      JSON.stringify(data.image_urls || []),
     ];
     if (client) {
       const { rows } = await client.query(sql, params);
@@ -33,13 +33,23 @@ const StudentImageAnswerModel = {
   /**
    * Get all image answers for a student in an exam/section/subject
    */
-  async listByExamSectionSubjectStudent(examId, sectionId, subjectId, studentId) {
+  async listByExamSectionSubjectStudent(
+    examId,
+    sectionId,
+    subjectId,
+    studentId
+  ) {
     const sql = `
       SELECT * FROM student_image_answers
       WHERE exam_id = $1 AND section_id = $2 AND subject_id = $3 AND student_id = $4
       ORDER BY created_at DESC;
     `;
-    const { rows } = await pool.query(sql, [examId, sectionId, subjectId, studentId]);
+    const { rows } = await pool.query(sql, [
+      examId,
+      sectionId,
+      subjectId,
+      studentId,
+    ]);
     return rows;
   },
 
