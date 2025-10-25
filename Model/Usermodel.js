@@ -27,6 +27,14 @@ const UserModel = {
       [user_id]
     );
     return rows[0];
+  },
+
+  async listByRole(role) {
+    const { rows } = await pool.query(
+      `SELECT user_id, email, full_name, role, created_at FROM users WHERE role = $1 ORDER BY full_name`,
+      [role]
+    );
+    return rows;
   }
 };
 

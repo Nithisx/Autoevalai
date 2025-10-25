@@ -1,385 +1,385 @@
-Signup: http://localhost:4000/api/auth/signup
-{
-    "email":"summafun251@gmial.com",
-    "password":"1872005",
-    "full_name":"Nithish",
-    "role":"principal"
-}
-
-{
-    "message": "User created",
-    "user": {
-        "user_id": "55aec998-f8cb-4257-9000-0fb749c914f0",
-        "email": "summafun251@gmial.com",
-        "full_name": "Nithish",
-        "role": "principal"
-    },
-    "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VyX2lkIjoiNTVhZWM5OTgtZjhjYi00MjU3LTkwMDAtMGZiNzQ5YzkxNGYwIiwicm9sZSI6InByaW5jaXBhbCIsImVtYWlsIjoic3VtbWFmdW4yNTFAZ21pYWwuY29tIiwiaWF0IjoxNzYwNzI0MDg3LCJleHAiOjE3NjA3Mjc2ODd9.j52cnXcMyRyra2iVoXXxvH9dkMRSHUMmLCllGK9KjOI"
-}
-
-
-
-
-
-login :http://localhost:4000/api/auth/login
-{
-    "email":"summafun251@gmial.com",
-    "password":"1872005"
-}
-{
-    "message": "Logged in",
-    "user": {
-        "user_id": "55aec998-f8cb-4257-9000-0fb749c914f0",
-        "email": "summafun251@gmial.com",
-        "full_name": "Nithish",
-        "role": "principal"
-    },
-    "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VyX2lkIjoiNTVhZWM5OTgtZjhjYi00MjU3LTkwMDAtMGZiNzQ5YzkxNGYwIiwicm9sZSI6InByaW5jaXBhbCIsImVtYWlsIjoic3VtbWFmdW4yNTFAZ21pYWwuY29tIiwiaWF0IjoxNzYwNzI0MTE3LCJleHAiOjE3NjA3Mjc3MTd9.bMYAK7jQ8fAydBUuzyfEn2_UDf5hEfeE15dc-MPkGbI"
-}
-
-
-create Class :  http://localhost:4000/api/classes
-{
-   "name": "1st Standard",
-   "grade": 1,
-   "sections": ["A", "B", "C"]
- }
-{
-    "class": {
-        "class_id": "e5a00961-1591-4a89-b931-d62f0ddad049",
-        "name": "1st Standard",
-        "grade": 1,
-        "created_at": "2025-10-17T18:31:13.542Z"
-    },
-    "sections": [
-        {
-            "section_id": "11b4859a-7561-43e8-aef5-b5b95c5fd763",
-            "class_id": "e5a00961-1591-4a89-b931-d62f0ddad049",
-            "name": "A",
-            "created_at": "2025-10-17T18:31:13.542Z"
-        },
-        {
-            "section_id": "a82947ed-f021-4aff-a7ac-b58cfe559927",
-            "class_id": "e5a00961-1591-4a89-b931-d62f0ddad049",
-            "name": "B",
-            "created_at": "2025-10-17T18:31:13.542Z"
-        },
-        {
-            "section_id": "fac2e9aa-6c42-484d-8e5f-b2ddfe95d65f",
-            "class_id": "e5a00961-1591-4a89-b931-d62f0ddad049",
-            "name": "C",
-            "created_at": "2025-10-17T18:31:13.542Z"
-        }
-    ]
-}
-
-
-Create Section :http://localhost:4000/api/classes/<CLASS_ID>/sections
-{"name":"D"}
-{
-    "section": {
-        "section_id": "f331b38c-1a13-42d0-9b3d-a816dc99b9b8",
-        "class_id": "e5a00961-1591-4a89-b931-d62f0ddad049",
-        "name": "D",
-        "created_at": "2025-10-17T18:34:52.865Z"
+    Signup: http://localhost:4000/api/auth/signup
+    {
+        "email":"summafun251@gmial.com",
+        "password":"1872005",
+        "full_name":"Nithish",
+        "role":"principal"
     }
-}
+
+    {
+        "message": "User created",
+        "user": {
+            "user_id": "55aec998-f8cb-4257-9000-0fb749c914f0",
+            "email": "summafun251@gmial.com",
+            "full_name": "Nithish",
+            "role": "principal"
+        },
+        "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VyX2lkIjoiNTVhZWM5OTgtZjhjYi00MjU3LTkwMDAtMGZiNzQ5YzkxNGYwIiwicm9sZSI6InByaW5jaXBhbCIsImVtYWlsIjoic3VtbWFmdW4yNTFAZ21pYWwuY29tIiwiaWF0IjoxNzYwNzI0MDg3LCJleHAiOjE3NjA3Mjc2ODd9.j52cnXcMyRyra2iVoXXxvH9dkMRSHUMmLCllGK9KjOI"
+    }
 
 
 
 
-To get avaliable class: http://localhost:4000/api/classes
-{
-    "classes": [
-        {
+
+    login :http://localhost:4000/api/auth/login
+    {
+        "email":"summafun251@gmial.com",
+        "password":"1872005"
+    }
+    {
+        "message": "Logged in",
+        "user": {
+            "user_id": "55aec998-f8cb-4257-9000-0fb749c914f0",
+            "email": "summafun251@gmial.com",
+            "full_name": "Nithish",
+            "role": "principal"
+        },
+        "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VyX2lkIjoiNTVhZWM5OTgtZjhjYi00MjU3LTkwMDAtMGZiNzQ5YzkxNGYwIiwicm9sZSI6InByaW5jaXBhbCIsImVtYWlsIjoic3VtbWFmdW4yNTFAZ21pYWwuY29tIiwiaWF0IjoxNzYwNzI0MTE3LCJleHAiOjE3NjA3Mjc3MTd9.bMYAK7jQ8fAydBUuzyfEn2_UDf5hEfeE15dc-MPkGbI"
+    }
+
+
+    create Class :  http://localhost:4000/api/classes
+    {
+    "name": "1st Standard",
+    "grade": 1,
+    "sections": ["A", "B", "C"]
+    }
+    {
+        "class": {
             "class_id": "e5a00961-1591-4a89-b931-d62f0ddad049",
             "name": "1st Standard",
             "grade": 1,
-            "created_at": "2025-10-17T18:31:13.542Z",
-            "sections": [
-                {
-                    "section_id": "11b4859a-7561-43e8-aef5-b5b95c5fd763",
-                    "class_id": "e5a00961-1591-4a89-b931-d62f0ddad049",
-                    "name": "A",
-                    "created_at": "2025-10-17T18:31:13.542Z"
-                },
-                {
-                    "section_id": "a82947ed-f021-4aff-a7ac-b58cfe559927",
-                    "class_id": "e5a00961-1591-4a89-b931-d62f0ddad049",
-                    "name": "B",
-                    "created_at": "2025-10-17T18:31:13.542Z"
-                },
-                {
-                    "section_id": "fac2e9aa-6c42-484d-8e5f-b2ddfe95d65f",
-                    "class_id": "e5a00961-1591-4a89-b931-d62f0ddad049",
-                    "name": "C",
-                    "created_at": "2025-10-17T18:31:13.542Z"
-                },
-                {
-                    "section_id": "f331b38c-1a13-42d0-9b3d-a816dc99b9b8",
-                    "class_id": "e5a00961-1591-4a89-b931-d62f0ddad049",
-                    "name": "D",
-                    "created_at": "2025-10-17T18:34:52.865Z"
-                }
-            ]
-        }
-    ]
-}
-
-
-
-
-to get class : http://localhost:4000/api/classes/<CLASS_ID>/sections
-{
-    "sections": [
-        {
-            "section_id": "11b4859a-7561-43e8-aef5-b5b95c5fd763",
-            "class_id": "e5a00961-1591-4a89-b931-d62f0ddad049",
-            "name": "A",
             "created_at": "2025-10-17T18:31:13.542Z"
         },
-        {
-            "section_id": "a82947ed-f021-4aff-a7ac-b58cfe559927",
-            "class_id": "e5a00961-1591-4a89-b931-d62f0ddad049",
-            "name": "B",
-            "created_at": "2025-10-17T18:31:13.542Z"
-        },
-        {
-            "section_id": "fac2e9aa-6c42-484d-8e5f-b2ddfe95d65f",
-            "class_id": "e5a00961-1591-4a89-b931-d62f0ddad049",
-            "name": "C",
-            "created_at": "2025-10-17T18:31:13.542Z"
-        },
-        {
+        "sections": [
+            {
+                "section_id": "11b4859a-7561-43e8-aef5-b5b95c5fd763",
+                "class_id": "e5a00961-1591-4a89-b931-d62f0ddad049",
+                "name": "A",
+                "created_at": "2025-10-17T18:31:13.542Z"
+            },
+            {
+                "section_id": "a82947ed-f021-4aff-a7ac-b58cfe559927",
+                "class_id": "e5a00961-1591-4a89-b931-d62f0ddad049",
+                "name": "B",
+                "created_at": "2025-10-17T18:31:13.542Z"
+            },
+            {
+                "section_id": "fac2e9aa-6c42-484d-8e5f-b2ddfe95d65f",
+                "class_id": "e5a00961-1591-4a89-b931-d62f0ddad049",
+                "name": "C",
+                "created_at": "2025-10-17T18:31:13.542Z"
+            }
+        ]
+    }
+
+
+    Create Section :http://localhost:4000/api/classes/<CLASS_ID>/sections
+    {"name":"D"}
+    {
+        "section": {
             "section_id": "f331b38c-1a13-42d0-9b3d-a816dc99b9b8",
             "class_id": "e5a00961-1591-4a89-b931-d62f0ddad049",
             "name": "D",
             "created_at": "2025-10-17T18:34:52.865Z"
         }
-    ]
-}
+    }
 
 
 
 
-to create Single Student: http://localhost:4000/api/sections/<SECTION_ID>/students
-{
-    "email": "student1@example.com",
-    "password": "StudPass123",
-    "full_name": "Student One",
-    "roll_number": "R001"
-}
-{
-    "created": [
-        {
-            "student_id": "934ca76e-929e-4ab9-b68f-d5dddc5371a4",
-            "user_id": "377368f7-7bb3-4475-90ae-b9ecc126ff81",
-            "email": "student1@example.com",
-            "full_name": "Student One",
-            "roll_number": "R001"
-        }
-    ]
-}
+    To get avaliable class: http://localhost:4000/api/classes
+    {
+        "classes": [
+            {
+                "class_id": "e5a00961-1591-4a89-b931-d62f0ddad049",
+                "name": "1st Standard",
+                "grade": 1,
+                "created_at": "2025-10-17T18:31:13.542Z",
+                "sections": [
+                    {
+                        "section_id": "11b4859a-7561-43e8-aef5-b5b95c5fd763",
+                        "class_id": "e5a00961-1591-4a89-b931-d62f0ddad049",
+                        "name": "A",
+                        "created_at": "2025-10-17T18:31:13.542Z"
+                    },
+                    {
+                        "section_id": "a82947ed-f021-4aff-a7ac-b58cfe559927",
+                        "class_id": "e5a00961-1591-4a89-b931-d62f0ddad049",
+                        "name": "B",
+                        "created_at": "2025-10-17T18:31:13.542Z"
+                    },
+                    {
+                        "section_id": "fac2e9aa-6c42-484d-8e5f-b2ddfe95d65f",
+                        "class_id": "e5a00961-1591-4a89-b931-d62f0ddad049",
+                        "name": "C",
+                        "created_at": "2025-10-17T18:31:13.542Z"
+                    },
+                    {
+                        "section_id": "f331b38c-1a13-42d0-9b3d-a816dc99b9b8",
+                        "class_id": "e5a00961-1591-4a89-b931-d62f0ddad049",
+                        "name": "D",
+                        "created_at": "2025-10-17T18:34:52.865Z"
+                    }
+                ]
+            }
+        ]
+    }
 
 
 
 
-To create Mulitple Students  : http://localhost:4000/api/sections/<SECTION_ID>/students
-{
-    "students": [
-      {"email":"s1@example.com","password":"pass1","full_name":"S One","roll_number":"01"},
-      {"email":"s2@example.com","password":"pass2","full_name":"S Two","roll_number":"02"}
-    ]
-  }
-{
-    "created": [
-        {
-            "student_id": "192917d4-a580-4823-a252-53f429a92ae0",
-            "user_id": "ef5d4dd9-6118-45b0-864e-6f3f76b40fde",
-            "email": "s1@example.com",
-            "full_name": "S One",
-            "roll_number": "01"
-        },
-        {
-            "student_id": "98e15c8f-7233-4db1-935c-1553430db0e3",
-            "user_id": "835d32ba-2a11-41de-91d6-d659317ade65",
-            "email": "s2@example.com",
-            "full_name": "S Two",
-            "roll_number": "02"
-        }
-    ]
-}
+    to get class : http://localhost:4000/api/classes/<CLASS_ID>/sections
+    {
+        "sections": [
+            {
+                "section_id": "11b4859a-7561-43e8-aef5-b5b95c5fd763",
+                "class_id": "e5a00961-1591-4a89-b931-d62f0ddad049",
+                "name": "A",
+                "created_at": "2025-10-17T18:31:13.542Z"
+            },
+            {
+                "section_id": "a82947ed-f021-4aff-a7ac-b58cfe559927",
+                "class_id": "e5a00961-1591-4a89-b931-d62f0ddad049",
+                "name": "B",
+                "created_at": "2025-10-17T18:31:13.542Z"
+            },
+            {
+                "section_id": "fac2e9aa-6c42-484d-8e5f-b2ddfe95d65f",
+                "class_id": "e5a00961-1591-4a89-b931-d62f0ddad049",
+                "name": "C",
+                "created_at": "2025-10-17T18:31:13.542Z"
+            },
+            {
+                "section_id": "f331b38c-1a13-42d0-9b3d-a816dc99b9b8",
+                "class_id": "e5a00961-1591-4a89-b931-d62f0ddad049",
+                "name": "D",
+                "created_at": "2025-10-17T18:34:52.865Z"
+            }
+        ]
+    }
 
 
 
 
-To get a section students:http://localhost:4000/api/sections/<SECTION_ID>/students
-{
-    "students": [
-        {
-            "student_id": "192917d4-a580-4823-a252-53f429a92ae0",
-            "user_id": "ef5d4dd9-6118-45b0-864e-6f3f76b40fde",
-            "roll_number": "01",
-            "class_id": "e5a00961-1591-4a89-b931-d62f0ddad049",
-            "section_id": "11b4859a-7561-43e8-aef5-b5b95c5fd763",
-            "enrollment_date": "2025-10-17T18:30:00.000Z",
-            "email": "s1@example.com",
-            "full_name": "S One"
-        },
-        {
-            "student_id": "98e15c8f-7233-4db1-935c-1553430db0e3",
-            "user_id": "835d32ba-2a11-41de-91d6-d659317ade65",
-            "roll_number": "02",
-            "class_id": "e5a00961-1591-4a89-b931-d62f0ddad049",
-            "section_id": "11b4859a-7561-43e8-aef5-b5b95c5fd763",
-            "enrollment_date": "2025-10-17T18:30:00.000Z",
-            "email": "s2@example.com",
-            "full_name": "S Two"
-        },
-        {
-            "student_id": "934ca76e-929e-4ab9-b68f-d5dddc5371a4",
-            "user_id": "377368f7-7bb3-4475-90ae-b9ecc126ff81",
-            "roll_number": "R001",
-            "class_id": "e5a00961-1591-4a89-b931-d62f0ddad049",
-            "section_id": "11b4859a-7561-43e8-aef5-b5b95c5fd763",
-            "enrollment_date": "2025-10-17T18:30:00.000Z",
-            "email": "student1@example.com",
-            "full_name": "Student One"
-        }
-    ]
-}
-
-
-
-To create Exams: http://localhost:4000/api/sections/<SECTION_ID>/exams
-{
-   "title": "Midterm March 2025",
-   "description": "Midterm exams covering syllabus till Feb",
-   "start_time": "2025-03-10T09:00:00.000Z",
-   "end_time": "2025-03-10T12:00:00.000Z",
-   "subjects": ["Mathematics", "Science"]
- }
-
- {
-    "exam": {
-        "exam_id": "d0d95862-a399-4658-9013-691af8b4eb42",
-        "title": "Midterm March 2025",
-        "description": "Midterm exams covering syllabus till Feb",
-        "class_id": "e5a00961-1591-4a89-b931-d62f0ddad049",
-        "section_id": "11b4859a-7561-43e8-aef5-b5b95c5fd763",
-        "created_by": "55aec998-f8cb-4257-9000-0fb749c914f0",
-        "start_time": "2025-03-10T09:00:00.000Z",
-        "end_time": "2025-03-10T12:00:00.000Z",
-        "created_at": "2025-10-17T19:32:24.778Z"
-    },
-    "subjects": [
-        {
-            "subject_id": "d371674e-7bf5-43b9-ad96-b7133fd8bb8b",
-            "name": "Mathematics",
-            "created_at": "2025-10-17T19:32:24.778Z"
-        },
-        {
-            "subject_id": "ad162d56-ef9c-4488-87fe-8ef84dd7350d",
-            "name": "Science",
-            "created_at": "2025-10-17T19:32:24.778Z"
-        }
-    ]
-}
+    to create Single Student: http://localhost:4000/api/sections/<SECTION_ID>/students
+    {
+        "email": "student1@example.com",
+        "password": "StudPass123",
+        "full_name": "Student One",
+        "roll_number": "R001"
+    }
+    {
+        "created": [
+            {
+                "student_id": "934ca76e-929e-4ab9-b68f-d5dddc5371a4",
+                "user_id": "377368f7-7bb3-4475-90ae-b9ecc126ff81",
+                "email": "student1@example.com",
+                "full_name": "Student One",
+                "roll_number": "R001"
+            }
+        ]
+    }
 
 
 
 
-Exam with Existing subject: http://localhost:4000/api/sections/<SECTION_ID>/exams
-{
-   "title": "Quarterly Assessment",
-   "subject_ids": ["<SUBJ_UUID_1>", "<SUBJ_UUID_2>"]
- }
+    To create Mulitple Students  : http://localhost:4000/api/sections/<SECTION_ID>/students
+    {
+        "students": [
+        {"email":"s1@example.com","password":"pass1","full_name":"S One","roll_number":"01"},
+        {"email":"s2@example.com","password":"pass2","full_name":"S Two","roll_number":"02"}
+        ]
+    }
+    {
+        "created": [
+            {
+                "student_id": "192917d4-a580-4823-a252-53f429a92ae0",
+                "user_id": "ef5d4dd9-6118-45b0-864e-6f3f76b40fde",
+                "email": "s1@example.com",
+                "full_name": "S One",
+                "roll_number": "01"
+            },
+            {
+                "student_id": "98e15c8f-7233-4db1-935c-1553430db0e3",
+                "user_id": "835d32ba-2a11-41de-91d6-d659317ade65",
+                "email": "s2@example.com",
+                "full_name": "S Two",
+                "roll_number": "02"
+            }
+        ]
+    }
 
 
 
- Add a subject to existing exam : http://localhost:4000/api/exams/<EXAM_ID>/subjects
- {
-   "subjects": ["Social Studies"]
- }
 
-
-
- Get exams for a section: http://localhost:4000/api/sections/<SECTION_ID>/exams
- {
-    "exams": [
-        {
-            "exam": {
-                "exam_id": "d0d95862-a399-4658-9013-691af8b4eb42",
-                "title": "Midterm March 2025",
-                "description": "Midterm exams covering syllabus till Feb",
+    To get a section students:http://localhost:4000/api/sections/<SECTION_ID>/students
+    {
+        "students": [
+            {
+                "student_id": "192917d4-a580-4823-a252-53f429a92ae0",
+                "user_id": "ef5d4dd9-6118-45b0-864e-6f3f76b40fde",
+                "roll_number": "01",
                 "class_id": "e5a00961-1591-4a89-b931-d62f0ddad049",
                 "section_id": "11b4859a-7561-43e8-aef5-b5b95c5fd763",
-                "created_by": "55aec998-f8cb-4257-9000-0fb749c914f0",
-                "start_time": "2025-03-10T09:00:00.000Z",
-                "end_time": "2025-03-10T12:00:00.000Z",
-                "created_at": "2025-10-17T19:32:24.778Z"
+                "enrollment_date": "2025-10-17T18:30:00.000Z",
+                "email": "s1@example.com",
+                "full_name": "S One"
             },
-            "subjects": [
-                {
-                    "subject_id": "d371674e-7bf5-43b9-ad96-b7133fd8bb8b",
-                    "name": "Mathematics",
-                    "created_at": "2025-10-17T19:32:24.778Z"
-                },
-                {
-                    "subject_id": "ad162d56-ef9c-4488-87fe-8ef84dd7350d",
-                    "name": "Science",
-                    "created_at": "2025-10-17T19:32:24.778Z"
-                }
-            ]
-        }
-    ]
-}
+            {
+                "student_id": "98e15c8f-7233-4db1-935c-1553430db0e3",
+                "user_id": "835d32ba-2a11-41de-91d6-d659317ade65",
+                "roll_number": "02",
+                "class_id": "e5a00961-1591-4a89-b931-d62f0ddad049",
+                "section_id": "11b4859a-7561-43e8-aef5-b5b95c5fd763",
+                "enrollment_date": "2025-10-17T18:30:00.000Z",
+                "email": "s2@example.com",
+                "full_name": "S Two"
+            },
+            {
+                "student_id": "934ca76e-929e-4ab9-b68f-d5dddc5371a4",
+                "user_id": "377368f7-7bb3-4475-90ae-b9ecc126ff81",
+                "roll_number": "R001",
+                "class_id": "e5a00961-1591-4a89-b931-d62f0ddad049",
+                "section_id": "11b4859a-7561-43e8-aef5-b5b95c5fd763",
+                "enrollment_date": "2025-10-17T18:30:00.000Z",
+                "email": "student1@example.com",
+                "full_name": "Student One"
+            }
+        ]
+    }
 
 
 
+    To create Exams: http://localhost:4000/api/sections/<SECTION_ID>/exams
+    {
+    "title": "Midterm March 2025",
+    "description": "Midterm exams covering syllabus till Feb",
+    "start_time": "2025-03-10T09:00:00.000Z",
+    "end_time": "2025-03-10T12:00:00.000Z",
+    "subjects": ["Mathematics", "Science"]
+    }
 
-Get subjects attached to an exam: http://localhost:4000/api/exams/subjects/<EXAM_ID>
-{
-    "exam": {
-        "exam_id": "d0d95862-a399-4658-9013-691af8b4eb42",
-        "title": "Midterm March 2025",
-        "description": "Midterm exams covering syllabus till Feb",
-        "class_id": "e5a00961-1591-4a89-b931-d62f0ddad049",
-        "section_id": "11b4859a-7561-43e8-aef5-b5b95c5fd763",
-        "created_by": "55aec998-f8cb-4257-9000-0fb749c914f0",
-        "start_time": "2025-03-10T09:00:00.000Z",
-        "end_time": "2025-03-10T12:00:00.000Z",
-        "created_at": "2025-10-17T19:32:24.778Z"
-    },
-    "subjects": [
-        {
-            "subject_id": "d371674e-7bf5-43b9-ad96-b7133fd8bb8b",
-            "name": "Mathematics",
+    {
+        "exam": {
+            "exam_id": "d0d95862-a399-4658-9013-691af8b4eb42",
+            "title": "Midterm March 2025",
+            "description": "Midterm exams covering syllabus till Feb",
+            "class_id": "e5a00961-1591-4a89-b931-d62f0ddad049",
+            "section_id": "11b4859a-7561-43e8-aef5-b5b95c5fd763",
+            "created_by": "55aec998-f8cb-4257-9000-0fb749c914f0",
+            "start_time": "2025-03-10T09:00:00.000Z",
+            "end_time": "2025-03-10T12:00:00.000Z",
             "created_at": "2025-10-17T19:32:24.778Z"
         },
-        {
-            "subject_id": "ad162d56-ef9c-4488-87fe-8ef84dd7350d",
-            "name": "Science",
+        "subjects": [
+            {
+                "subject_id": "d371674e-7bf5-43b9-ad96-b7133fd8bb8b",
+                "name": "Mathematics",
+                "created_at": "2025-10-17T19:32:24.778Z"
+            },
+            {
+                "subject_id": "ad162d56-ef9c-4488-87fe-8ef84dd7350d",
+                "name": "Science",
+                "created_at": "2025-10-17T19:32:24.778Z"
+            }
+        ]
+    }
+
+
+
+
+    Exam with Existing subject: http://localhost:4000/api/sections/<SECTION_ID>/exams
+    {
+    "title": "Quarterly Assessment",
+    "subject_ids": ["<SUBJ_UUID_1>", "<SUBJ_UUID_2>"]
+    }
+
+
+
+    Add a subject to existing exam : http://localhost:4000/api/exams/<EXAM_ID>/subjects
+    {
+    "subjects": ["Social Studies"]
+    }
+
+
+
+    Get exams for a section: http://localhost:4000/api/sections/<SECTION_ID>/exams
+    {
+        "exams": [
+            {
+                "exam": {
+                    "exam_id": "d0d95862-a399-4658-9013-691af8b4eb42",
+                    "title": "Midterm March 2025",
+                    "description": "Midterm exams covering syllabus till Feb",
+                    "class_id": "e5a00961-1591-4a89-b931-d62f0ddad049",
+                    "section_id": "11b4859a-7561-43e8-aef5-b5b95c5fd763",
+                    "created_by": "55aec998-f8cb-4257-9000-0fb749c914f0",
+                    "start_time": "2025-03-10T09:00:00.000Z",
+                    "end_time": "2025-03-10T12:00:00.000Z",
+                    "created_at": "2025-10-17T19:32:24.778Z"
+                },
+                "subjects": [
+                    {
+                        "subject_id": "d371674e-7bf5-43b9-ad96-b7133fd8bb8b",
+                        "name": "Mathematics",
+                        "created_at": "2025-10-17T19:32:24.778Z"
+                    },
+                    {
+                        "subject_id": "ad162d56-ef9c-4488-87fe-8ef84dd7350d",
+                        "name": "Science",
+                        "created_at": "2025-10-17T19:32:24.778Z"
+                    }
+                ]
+            }
+        ]
+    }
+
+
+
+
+    Get subjects attached to an exam: http://localhost:4000/api/exams/subjects/<EXAM_ID>
+    {
+        "exam": {
+            "exam_id": "d0d95862-a399-4658-9013-691af8b4eb42",
+            "title": "Midterm March 2025",
+            "description": "Midterm exams covering syllabus till Feb",
+            "class_id": "e5a00961-1591-4a89-b931-d62f0ddad049",
+            "section_id": "11b4859a-7561-43e8-aef5-b5b95c5fd763",
+            "created_by": "55aec998-f8cb-4257-9000-0fb749c914f0",
+            "start_time": "2025-03-10T09:00:00.000Z",
+            "end_time": "2025-03-10T12:00:00.000Z",
             "created_at": "2025-10-17T19:32:24.778Z"
-        }
-    ]
-}
+        },
+        "subjects": [
+            {
+                "subject_id": "d371674e-7bf5-43b9-ad96-b7133fd8bb8b",
+                "name": "Mathematics",
+                "created_at": "2025-10-17T19:32:24.778Z"
+            },
+            {
+                "subject_id": "ad162d56-ef9c-4488-87fe-8ef84dd7350d",
+                "name": "Science",
+                "created_at": "2025-10-17T19:32:24.778Z"
+            }
+        ]
+    }
 
 
 
 
-upload answers : http://localhost:4000/api/sections/<SECTION_ID>/students/<STUDENT_ID>/exams/<EXAM_ID>/subjects/<SUBJECT_ID>/answers
-curl -X POST "http://localhost:4000/api/sections/<SECTION_ID>/students/<STUDENT_ID>/exams/<EXAM_ID>/subjects/<SUBJECT_ID>/answers" \
- -H "Authorization: Bearer <PRINCIPAL_OR_TEACHER_TOKEN>" \
- -F "files=@/path/to/answersheet.pdf"
+    upload answers : http://localhost:4000/api/sections/<SECTION_ID>/students/<STUDENT_ID>/exams/<EXAM_ID>/subjects/<SUBJECT_ID>/answers
+    curl -X POST "http://localhost:4000/api/sections/<SECTION_ID>/students/<STUDENT_ID>/exams/<EXAM_ID>/subjects/<SUBJECT_ID>/answers" \
+    -H "Authorization: Bearer <PRINCIPAL_OR_TEACHER_TOKEN>" \
+    -F "files=@/path/to/answersheet.pdf"
 
 
 
 
-to add single pdf : http://localhost:4000/api/sections/<SECTION_ID>/students/<STUDENT_ID>/exams/<EXAM_ID>/subjects/<SUBJECT_ID>/answers
-curl -X POST "http://localhost:4000/api/sections/<SECTION_ID>/students/<STUDENT_ID>/exams/<EXAM_ID>/subjects/<SUBJECT_ID>/answers" \
- -H "Authorization: Bearer <PRINCIPAL_OR_TEACHER_TOKEN>" \
- -F "files=@/path/to/answersheet.pdf"
+    to add single pdf : http://localhost:4000/api/sections/<SECTION_ID>/students/<STUDENT_ID>/exams/<EXAM_ID>/subjects/<SUBJECT_ID>/answers
+    curl -X POST "http://localhost:4000/api/sections/<SECTION_ID>/students/<STUDENT_ID>/exams/<EXAM_ID>/subjects/<SUBJECT_ID>/answers" \
+    -H "Authorization: Bearer <PRINCIPAL_OR_TEACHER_TOKEN>" \
+    -F "files=@/path/to/answersheet.pdf"
 
 
 

@@ -3,6 +3,7 @@ require("dotenv").config();
 const express = require("express");
 const helmet = require("helmet");
 const cors = require("cors");
+const morgan = require("morgan");
 const authRoutes = require("./Routes/Authroutes");
 const errorHandler = require("./Middleware/ErrorHandler");
 const classesRoutes = require("./Routes/Classroutes");
@@ -18,8 +19,24 @@ const app = express();
 // Middleware setup
 app.use(helmet());
 app.use(cors());
+// Lightweight request logger (method, url, status + response time)
+app.use(morgan("dev"));
 app.use(express.json({ limit: "2mb" }));
 app.use(express.urlencoded({ extended: false }));
+
+// Optional: log request bodies for debugging (off by default)
+// Enable by setting env LOG_REQUEST_BODY=true
+app.use((req, _res, next) => {
+  if (process.env.LOG_REQUEST_BODY === 'true') {
+    const { password, ...rest } = req.body || {};
+    try {
+      console.log("[BODY]", JSON.stringify(rest));
+    } catch (e) {
+      // ignore serialization issues
+    }
+  }
+  next();
+});
 
 // Routes
 app.use("/api/auth", authRoutes);

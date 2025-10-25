@@ -79,6 +79,58 @@ const ClassesModel = {
     const { rows } = await pool.query(`SELECT section_id, class_id, name, created_at FROM sections WHERE section_id = $1`, [section_id]);
     return rows[0];
   }
+  ,
+  // Check if a teacher is assigned to a given class+section
+  async isTeacherAssigned(teacher_id, class_id, section_id) {
+    const { rows } = await pool.query(
+      `SELECT 1 FROM teacher_assignments WHERE teacher_id = $1 AND class_id = $2 AND section_id = $3 LIMIT 1`,
+      [teacher_id, class_id, section_id]
+    );
+    return rows.length > 0;
+  },
+
+  async assignTeacher({ teacher_id, class_id, section_id }) {
+    const { rows } = await pool.query(
+      `INSERT INTO teacher_assignments (teacher_id, class_id, section_id)
+       VALUES ($1, $2, $3)
+       ON CONFLICT (teacher_id, class_id, section_id) DO NOTHING
+       RETURNING id, teacher_id, class_id, section_id, created_at;`,
+      [teacher_id, class_id, section_id]
+    );
+    return rows[0] || null;
+  },
+
+  async listAssignedTeachers(class_id, section_id) {
+    const { rows } = await pool.query(
+      `SELECT ta.teacher_id, u.full_name, u.email
+       FROM teacher_assignments ta
+       JOIN users u ON u.user_id = ta.teacher_id
+       WHERE ta.class_id = $1 AND ta.section_id = $2
+       ORDER BY u.full_name`,
+      [class_id, section_id]
+    );
+    return rows;
+  },
+
+  async removeTeacherAssignment(teacher_id, class_id, section_id) {
+    await pool.query(
+      `DELETE FROM teacher_assignments WHERE teacher_id = $1 AND class_id = $2 AND section_id = $3`,
+      [teacher_id, class_id, section_id]
+    );
+    return true;
+  },
+
+  async deleteClass(class_id) {
+    // Will cascade to sections, exams, students, assignments due to FK ON DELETE CASCADE
+    const { rowCount } = await pool.query(`DELETE FROM classes WHERE class_id = $1`, [class_id]);
+    return rowCount > 0;
+  },
+
+  async deleteSection(section_id) {
+    // Will cascade to exams, students, assignments due to FK ON DELETE CASCADE
+    const { rowCount } = await pool.query(`DELETE FROM sections WHERE section_id = $1`, [section_id]);
+    return rowCount > 0;
+  }
 };
 
 module.exports = ClassesModel;
