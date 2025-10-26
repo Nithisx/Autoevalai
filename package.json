@@ -4,7 +4,10 @@
   "description": "",
   "main": "Server.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "dev": "nodemon Server.js",
+    "migrate": "node ./scripts/migrate.js",
+    "migrate:local": "psql -h localhost -p 5432 -U postgres -d postgres -f \"./Migration/Migration.sql\""
   },
   "keywords": [],
   "author": "",
@@ -31,6 +34,7 @@
     "xss-clean": "^0.1.4"
   },
   "devDependencies": {
-    "nodemon": "^3.1.10"
+    "nodemon": "^3.1.10",
+    "dotenv-cli": "^7.4.3"
   }
 }
