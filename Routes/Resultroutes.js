@@ -11,7 +11,11 @@ router.post("/results", authenticate, ResultController.storeResult);
 router.post("/results/bulk", authenticate, ResultController.storeBulkResults);
 
 // Store evaluated result (question-level data from evaluation engine)
-router.post("/results/evaluated", authenticate, ResultController.storeEvaluated);
+router.post(
+  "/results/evaluated",
+  authenticate,
+  ResultController.storeEvaluated
+);
 
 // Get single result by ID
 router.get("/results/:resultId", authenticate, ResultController.getResultById);
