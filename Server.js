@@ -7,14 +7,14 @@ const cors = require("cors");
 const authRoutes = require("./Routes/Authroutes");
 const errorHandler = require("./Middleware/ErrorHandler");
 const classesRoutes = require("./Routes/Classroutes");
-const studentsRoutes = require('./Routes/Studentroutes');
-const sectionExamRoutes = require('./Routes/Examroutes');
-const answersRoutes = require('./Routes/Answerroutes');
-const notesRoutes = require('./Routes/Notesroutes');
-const teacheranswer = require('./Routes/TeacherAnswersRoutes');
-const studentanswer = require('./Routes/StudentAnswersRoutes');
-const resultRoutes = require('./Routes/Resultroutes');
-const studentImageAnswerRoutes = require('./Routes/StudentImageAnswerRoutes');
+const studentsRoutes = require("./Routes/Studentroutes");
+const sectionExamRoutes = require("./Routes/Examroutes");
+const answersRoutes = require("./Routes/Answerroutes");
+const notesRoutes = require("./Routes/Notesroutes");
+const teacheranswer = require("./Routes/TeacherAnswersRoutes");
+const studentanswer = require("./Routes/StudentAnswersRoutes");
+const resultRoutes = require("./Routes/Resultroutes");
+const studentImageAnswerRoutes = require("./Routes/Studentimageanswerroutes");
 // Initialize app
 const app = express();
 
@@ -25,6 +25,9 @@ app.use(cors());
 app.use(morgan("dev"));
 app.use(express.json({ limit: "2mb" }));
 app.use(express.urlencoded({ extended: false }));
+
+// Serve static files from uploads directory
+app.use("/uploads", express.static("uploads"));
 
 // Routes
 app.use("/api/auth", authRoutes);
@@ -37,8 +40,7 @@ app.use("/api/notes", notesRoutes);
 app.use("/api/teacheranswers", teacheranswer);
 app.use("/api/studentanswers", studentanswer);
 app.use("/api", resultRoutes);
-app.use('/api', studentImageAnswerRoutes);
-
+app.use("/api", studentImageAnswerRoutes);
 
 // Health check route
 app.get("/health", (req, res) => res.json({ status: "ok" }));

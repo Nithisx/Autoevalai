@@ -158,6 +158,83 @@ const ResultController = {
   },
 
   /**
+   * POST /api/results/evaluated
+   * Store a single evaluated result sent from the evaluation engine
+   * Body: {
+   *   exam_id,
+   *   section_id,
+   *   subject_id,
+   *   student_id,
+   *   questions: [{ q_no|question_number, marks, status, feedback }]
+   * }
+   */
+  async storeEvaluated(req, res, next) {
+    try {
+      const { exam_id, section_id, subject_id, student_id, questions } = req.body;
+
+      if (!exam_id || !section_id || !subject_id || !student_id) {
+        return res.status(400).json({ error: 'Missing required fields: exam_id, section_id, subject_id, student_id' });
+      }
+
+      if (!Array.isArray(questions) || questions.length === 0) {
+        return res.status(400).json({ error: 'questions array is required and cannot be empty' });
+      }
+
+      // Normalize questions to the stored format
+      const normalizedQuestions = questions.map((q) => {
+        const qnum = q.question_number ?? q.q_no ?? q.qNo ?? null;
+        const marks = Number(q.marks ?? q.mark ?? q.awarded_marks ?? 0) || 0;
+        const status = q.status ?? (marks > 0 ? 'correct' : 'wrong');
+        const feedback = q.feedback ?? q.comment ?? '';
+
+        return {
+          question_number: qnum,
+          marks,
+          status,
+          feedback,
+        };
+      });
+
+      const total_marks = normalizedQuestions.reduce((s, q) => s + (Number(q.marks) || 0), 0);
+      const max_total_marks = normalizedQuestions.length; // best-effort; client may send actual max if available
+
+      // Check if result exists for this student/exam/section/subject
+      const existing = await ResultModel.existsByStudentExamSectionSubject(
+        exam_id,
+        section_id,
+        subject_id,
+        student_id
+      );
+
+      let result;
+      const payload = {
+        exam_id,
+        section_id,
+        subject_id,
+        student_id,
+        evaluated_by: req.user?.user_id || null,
+        questions: normalizedQuestions,
+        total_marks,
+        max_total_marks,
+      };
+
+      if (existing) {
+        result = await ResultModel.updateResult(existing.result_id, {
+          questions: payload.questions,
+          total_marks: payload.total_marks,
+          max_total_marks: payload.max_total_marks,
+        });
+      } else {
+        result = await ResultModel.createResult(payload);
+      }
+
+      return res.status(existing ? 200 : 201).json({ message: existing ? 'Evaluated result updated' : 'Evaluated result stored', result });
+    } catch (error) {
+      next(error);
+    }
+  },
+
+  /**
    * GET /api/results/:resultId
    * Get a single result by ID
    */
