@@ -7,14 +7,14 @@ const cors = require("cors");
 const authRoutes = require("./Routes/Authroutes");
 const errorHandler = require("./Middleware/ErrorHandler");
 const classesRoutes = require("./Routes/Classroutes");
-const studentsRoutes = require("./Routes/Studentroutes");
-const sectionExamRoutes = require("./Routes/Examroutes");
-const answersRoutes = require("./Routes/Answerroutes");
-const notesRoutes = require("./Routes/Notesroutes");
-const teacheranswer = require("./Routes/TeacherAnswersRoutes");
-const studentanswer = require("./Routes/StudentAnswersRoutes");
-const resultRoutes = require("./Routes/Resultroutes");
-const studentImageAnswerRoutes = require("./Routes/Studentimageanswerroutes");
+const studentsRoutes = require('./Routes/Studentroutes');
+const sectionExamRoutes = require('./Routes/Examroutes');
+const answersRoutes = require('./Routes/Answerroutes');
+const notesRoutes = require('./Routes/Notesroutes');
+const teacheranswer = require('./Routes/TeacherAnswersRoutes');
+const studentanswer = require('./Routes/studentAnswersRoutes');
+const resultRoutes = require('./Routes/Resultroutes');
+const studentImageAnswerRoutes = require('./Routes/Studentimageanswerroutes');
 // Initialize app
 const app = express();
 
