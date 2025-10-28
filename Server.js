@@ -4,7 +4,6 @@ const express = require("express");
 const helmet = require("helmet");
 const morgan = require("morgan");
 const cors = require("cors");
-const morgan = require("morgan");
 const authRoutes = require("./Routes/Authroutes");
 const errorHandler = require("./Middleware/ErrorHandler");
 const classesRoutes = require("./Routes/Classroutes");
@@ -12,7 +11,7 @@ const studentsRoutes = require('./Routes/Studentroutes');
 const sectionExamRoutes = require('./Routes/Examroutes');
 const answersRoutes = require('./Routes/Answerroutes');
 const notesRoutes = require('./Routes/Notesroutes');
-
+const teacheranswer = require('./Routes/TeacherAnswersRoutes');
 
 // Initialize app
 const app = express();
