@@ -6,6 +6,9 @@ const ExamsModel = require("../Model/Exams");
 const SubjectsModel = require("../Model/Subjects");
 const { validate: isUuid } = require("uuid");
 
+const path = require("path");
+const { upload, BASE_UPLOAD_DIR } = require("../Middleware/Uploadmiddleware");
+
 const teacherAnswersController = {
   // POST /api/sections/:sectionId/exams/:examId/subjects/:subjectId/teacher-answers
   // Body: application/json (the JSON payload with questions[] as in your example)
@@ -48,22 +51,79 @@ const teacherAnswersController = {
         });
       }
 
+      // Handle multipart/form-data (file uploads) AND application/json
+      // If a file was uploaded via multer it will be available as req.file
+      // `questions` may be a JSON-string when sent with multipart; attempt to parse.
+      let payload = req.body || {};
+      if (typeof payload === "string") {
+        try {
+          payload = JSON.parse(payload);
+        } catch (e) {
+          // leave as-is
+        }
+      }
+
+      // If questions came in as a JSON string (common with multipart forms), parse it
+      if (payload && typeof payload.questions === "string") {
+        try {
+          payload.questions = JSON.parse(payload.questions);
+        } catch (e) {
+          return res
+            .status(400)
+            .json({ error: "Invalid JSON in questions field" });
+        }
+      }
+
+      // If files were uploaded (multiple), attach metadata array into the payload so it is saved in the answers column
+      if (Array.isArray(req.files) && req.files.length > 0) {
+        payload._uploaded_files = [];
+        for (const file of req.files) {
+          const relPath = path
+            .join("uploads", "answers", file.filename)
+            .replace(/\\/g, "/");
+          payload._uploaded_files.push({
+            filename: file.filename,
+            originalname: file.originalname,
+            mimetype: file.mimetype,
+            size: file.size,
+            path: relPath,
+            absolute_path: file.path,
+          });
+        }
+      } else if (req.file) {
+        // backward compatibility if single file was used
+        const file = req.file;
+        const relPath = path
+          .join("uploads", "answers", file.filename)
+          .replace(/\\/g, "/");
+        payload._uploaded_files = [
+          {
+            filename: file.filename,
+            originalname: file.originalname,
+            mimetype: file.mimetype,
+            size: file.size,
+            path: relPath,
+            absolute_path: file.path,
+          },
+        ];
+      }
+
       // Validate request body - we expect JSON with questions[] (but we will store payload as-is)
-      const payload = req.body;
+      const payloadFinal = payload;
       if (!payload || typeof payload !== "object") {
         return res
           .status(400)
           .json({ error: "Invalid body: expected JSON payload" });
       }
 
-      if (!Array.isArray(payload.questions)) {
+      if (!Array.isArray(payloadFinal.questions)) {
         return res
           .status(400)
           .json({ error: "Payload must contain questions[] array" });
       }
 
       // Optional: quick structural checks on questions entries (basic)
-      for (const q of payload.questions) {
+      for (const q of payloadFinal.questions) {
         if (typeof q.question_number === "undefined" || !q.question_text) {
           return res.status(400).json({
             error: "Each question must have question_number and question_text",
@@ -81,8 +141,8 @@ const teacherAnswersController = {
           section_id: sectionId,
           subject_id: subjectId,
           uploader_id: uploader.user_id,
-          total_marks: payload.total_marks || null,
-          answers: payload, // store the full JSON structure (questions + rubrics)
+          total_marks: payloadFinal.total_marks || null,
+          answers: payloadFinal, // store the full JSON structure (questions + rubrics + optional _uploaded_file)
         };
 
         const created = await TeacherAnswersModel.createTeacherAnswer(
@@ -116,20 +176,19 @@ const teacherAnswersController = {
 
   // GET list for an exam/section/subject (optional helper)
   async list(req, res, next) {
-  try {
-    const { sectionId, examId, subjectId } = req.params;
-    // Pass UUID strings directly without parsing
-    const rows = await TeacherAnswersModel.listByExamSectionSubject(
-      examId,
-      sectionId,
-      subjectId
-    );
-    return res.json({ teacher_answers: rows });
-  } catch (err) {
-    next(err);
-  }
-},
-
+    try {
+      const { sectionId, examId, subjectId } = req.params;
+      // Pass UUID strings directly without parsing
+      const rows = await TeacherAnswersModel.listByExamSectionSubject(
+        examId,
+        sectionId,
+        subjectId
+      );
+      return res.json({ teacher_answers: rows });
+    } catch (err) {
+      next(err);
+    }
+  },
 
   // GET single by id (optional)
   async getById(req, res, next) {
