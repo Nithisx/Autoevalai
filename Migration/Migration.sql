@@ -67,11 +67,15 @@
 -- );
 
 -- -- SUBJECTS (Math, Science...)
--- CREATE TABLE subjects (
---   subject_id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
---   name TEXT NOT NULL UNIQUE,
---   created_at TIMESTAMP WITH TIME ZONE DEFAULT now()
--- );
+CREATE TABLE IF NOT EXISTS subjects (
+  subject_id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
+  name TEXT NOT NULL UNIQUE,
+  teacher_answer_id UUID,
+  created_at TIMESTAMP WITH TIME ZONE DEFAULT now()
+);
+
+-- Add teacher_answer_id column if it doesn't exist
+ALTER TABLE subjects ADD COLUMN IF NOT EXISTS teacher_answer_id UUID;
 
 -- -- EXAMS (e.g., "Midterm March 2025") created by teacher/principal
 -- CREATE TABLE exams (
@@ -286,3 +290,19 @@ CREATE INDEX IF NOT EXISTS idx_student_image_answers_exam ON student_image_answe
 CREATE INDEX IF NOT EXISTS idx_student_image_answers_section ON student_image_answers(section_id);
 CREATE INDEX IF NOT EXISTS idx_student_image_answers_subject ON student_image_answers(subject_id);
 CREATE INDEX IF NOT EXISTS idx_student_image_answers_student ON student_image_answers(student_id);
+
+
+-- Create teacher_answers table
+CREATE TABLE IF NOT EXISTS teacher_answers (
+  teacher_answer_id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+  exam_id UUID NOT NULL,
+  section_id UUID NOT NULL,
+  subject_id UUID NOT NULL,
+  uploader_id UUID,
+  total_marks INTEGER,
+  answers JSONB NOT NULL,
+  created_at TIMESTAMPTZ NOT NULL DEFAULT now()
+);
+
+-- Verify table was created
+SELECT 'teacher_answers table created successfully' as status;

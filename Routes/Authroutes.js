@@ -30,4 +30,7 @@ router.post(
 // get current user
 router.get('/me', authMiddleware, authController.me);
 
+// get user by ID
+router.get('/user/:userId', authMiddleware, authController.getUserById);
+
 module.exports = router;

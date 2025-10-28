@@ -94,6 +94,24 @@ const authController = {
     } catch (err) {
       next(err);
     }
+  },
+
+  async getUserById(req, res, next) {
+    try {
+      const { userId } = req.params;
+      const user = await UserModel.findById(userId);
+      if (!user) return res.status(404).json({ error: 'User not found' });
+      
+      // Return limited user info for privacy
+      res.json({
+        user_id: user.user_id,
+        full_name: user.full_name,
+        email: user.email,
+        role: user.role
+      });
+    } catch (err) {
+      next(err);
+    }
   }
 };
 
