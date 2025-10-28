@@ -2,6 +2,7 @@
 require("dotenv").config();
 const express = require("express");
 const helmet = require("helmet");
+const morgan = require("morgan");
 const cors = require("cors");
 const authRoutes = require("./Routes/Authroutes");
 const errorHandler = require("./Middleware/ErrorHandler");
@@ -11,7 +12,6 @@ const sectionExamRoutes = require('./Routes/Examroutes');
 const answersRoutes = require('./Routes/Answerroutes');
 const notesRoutes = require('./Routes/Notesroutes');
 
-
 // Initialize app
 const app = express();
 
@@ -20,6 +20,7 @@ app.use(helmet());
 app.use(cors());
 app.use(express.json({ limit: "2mb" }));
 app.use(express.urlencoded({ extended: false }));
+app.use(morgan("dev"));
 
 // Routes
 app.use("/api/auth", authRoutes);

@@ -32,7 +32,7 @@ const authController = {
       // create token
       const token = signPayload({ user_id: user.user_id, role: user.role, email: user.email });
 
-      res.status(201).json({
+      const response = res.status(201).json({
         message: 'User created',
         user: {
           user_id: user.user_id,
@@ -42,6 +42,9 @@ const authController = {
         },
         token
       });
+
+      console.log(response);
+      
     } catch (err) {
       next(err);
     }
