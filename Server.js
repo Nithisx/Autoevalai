@@ -12,7 +12,9 @@ const sectionExamRoutes = require('./Routes/Examroutes');
 const answersRoutes = require('./Routes/Answerroutes');
 const notesRoutes = require('./Routes/Notesroutes');
 const teacheranswer = require('./Routes/TeacherAnswersRoutes');
-
+const studentanswer = require('./Routes/StudentAnswersRoutes');
+const resultRoutes = require('./Routes/Resultroutes');
+const studentImageAnswerRoutes = require('./Routes/StudentImageAnswerRoutes');
 // Initialize app
 const app = express();
 
