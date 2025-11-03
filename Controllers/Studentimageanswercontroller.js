@@ -2,6 +2,8 @@
 const { validationResult } = require("express-validator");
 const path = require("path");
 const fs = require("fs");
+const axios = require("axios");
+const FormData = require("form-data");
 const StudentImageAnswerModel = require("../Model/Studentimageanswermodel");
 const pool = require("../Config/Config");
 
@@ -91,6 +93,52 @@ const StudentImageAnswerController = {
         mime_types.push(file.mimetype);
       }
 
+      // Call segmentation service
+      let segmentationResults = null;
+      try {
+        console.log("📸 Sending images to segmentation service...");
+
+        const formData = new FormData();
+
+        // Add all uploaded files to FormData for segmentation
+        for (let i = 0; i < req.files.length; i++) {
+          const file = req.files[i];
+          const filePath = path.join(uploadDir, path.basename(image_paths[i]));
+          const fileBuffer = fs.readFileSync(filePath);
+
+          formData.append("images", fileBuffer, {
+            filename: original_filenames[i],
+            contentType: mime_types[i],
+          });
+        }
+
+        const segmentResponse = await axios.post(
+          "http://localhost:8001/segment",
+          formData,
+          {
+            headers: {
+              ...formData.getHeaders(),
+            },
+            timeout: 30000, // 30 second timeout
+          }
+        );
+
+        segmentationResults = segmentResponse.data;
+        console.log(
+          `✅ Segmentation completed: ${
+            segmentationResults.summary?.total_questions_cropped || 0
+          } questions cropped`
+        );
+      } catch (segmentError) {
+        console.error("⚠️ Segmentation service error:", segmentError.message);
+        // Continue without segmentation if service is down
+        segmentationResults = {
+          success: false,
+          error: "Segmentation service unavailable",
+          message: "Images uploaded successfully but segmentation failed",
+        };
+      }
+
       // Save to database
       const imageAnswer =
         await StudentImageAnswerModel.createStudentImageAnswer({
@@ -110,6 +158,7 @@ const StudentImageAnswerController = {
         success: true,
         message: "Image answer submitted successfully",
         data: imageAnswer,
+        segmentation: segmentationResults, // Include segmentation results
       });
     } catch (error) {
       console.error("Error submitting image answer:", error);
